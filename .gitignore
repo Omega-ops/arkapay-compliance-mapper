@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -155,15 +156,4 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
-
-# Next.js build & generated files
-/.next/
-/out/
-next-env.d.ts
-*.tsbuildinfo
-
-# macOS Finder metadata (currently in root and data/.DS_Store)
-.DS_Store
-
-# Environment files
-.env*
+=======
