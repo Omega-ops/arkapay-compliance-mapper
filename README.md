@@ -147,3 +147,6 @@ npm start
 ```
 
 > **Note:** `dev` and `build` scripts invoke Next.js with `--webpack` (`next dev --webpack` / `next build --webpack`) for reliable PostCSS/Tailwind CSS v4 compilation across sandboxed and local macOS environments.
+
+Alternatively, you can access the app here:
+https://arkapay-compliance-mapper.vercel.app
