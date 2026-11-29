@@ -1,0 +1,178 @@
+{
+  "company": {
+    "name": "ArkaPay Technologies",
+    "regions": ["India (Bengaluru)", "Singapore (APAC Hub)", "EU (Tallinn)"],
+    "products": ["ArkaCheckout", "ArkaShield AI", "ArkaKYC"],
+    "auditWindow": "SOC 2 Type II Fieldwork in 90 Days"
+  },
+  "frameworks": [
+    {
+      "id": "SOC2",
+      "name": "SOC 2 Type II",
+      "region": "Global",
+      "description": "AICPA Trust Services Criteria (Security, Availability, Confidentiality)"
+    },
+    {
+      "id": "ISO27001",
+      "name": "ISO/IEC 27001:2022",
+      "region": "Global",
+      "description": "International Information Security Management System Standard"
+    },
+    {
+      "id": "DPDP",
+      "name": "India DPDP Act",
+      "region": "India (Bengaluru)",
+      "description": "Digital Personal Data Protection Act & Consent Manager Rules"
+    },
+    {
+      "id": "MAS_PDPA",
+      "name": "Singapore MAS & PDPA",
+      "region": "Singapore (APAC Hub)",
+      "description": "MAS Notice on Cyber Hygiene, TRM Guidelines & Singapore PDPA"
+    },
+    {
+      "id": "GDPR",
+      "name": "EU GDPR",
+      "region": "EU (Tallinn)",
+      "description": "General Data Protection Regulation"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ARK-IAM-01",
+      "title": "Phishing-Resistant MFA on Administrative & Cloud Accounts",
+      "domain": "Identity & Access Management",
+      "status": "Implemented",
+      "owner": "Karthik Subramanian (Principal DevOps Lead)",
+      "system": "Okta SSO & AWS IAM (ap-south-1, ap-southeast-1, eu-central-1)",
+      "description": "Enforce hardware/FIDO2 MFA for all production AWS, GitHub Enterprise, and database admin accounts.",
+      "mappings": {
+        "SOC2": "CC6.1 - Logical Access Security",
+        "ISO27001": "A.8.5 - Secure Authentication",
+        "MAS_PDPA": "MAS Cyber Hygiene Notice 4.2 - Multi-Factor Authentication",
+        "GDPR": "Art. 32(1)(b) - Security of Processing"
+      },
+      "remediation": "Control verified. Quarterly Okta MFA enforcement logs exported for audit.",
+      "dueDate": "Completed"
+    },
+    {
+      "id": "ARK-IAM-02",
+      "title": "Automated 24-Hour Contractor Access Revocation",
+      "domain": "Identity & Access Management",
+      "status": "Gap",
+      "owner": "Neha Verma (Head of People & Corporate IT)",
+      "system": "Okta, GitHub Enterprise & Google Workspace",
+      "description": "Automatically revoke SSO, repository, and VPN access within 24 hours of employee or external contractor offboarding.",
+      "mappings": {
+        "SOC2": "CC6.2 - User Access Removal",
+        "ISO27001": "A.5.18 - Access Rights",
+        "DPDP": "Sec. 8(5) - Reasonable Security Safeguards",
+        "MAS_PDPA": "MAS Cyber Hygiene Notice 4.1 - Administrative Accounts"
+      },
+      "remediation": "SOC 2 Type I exception: 25 external contractors still have manual offboarding tickets. Connect HRIS offboarding webhook to Okta SCIM deprovisioning.",
+      "dueDate": "2027-01-15"
+    },
+    {
+      "id": "ARK-ENC-01",
+      "title": "AES-256 Encryption at Rest for Production & Staging KYC Storage",
+      "domain": "Data Protection & Cryptography",
+      "status": "Partial",
+      "owner": "Dr. Siddharth Menon (Head of AI/ML)",
+      "system": "AWS S3 Buckets (ArkaKYC & ArkaShield AI)",
+      "description": "All customer PII, Aadhaar/PAN, NRIC, and passport images must use KMS-managed AES-256 encryption across production and ML staging environments.",
+      "mappings": {
+        "SOC2": "CC6.7 - Data Transmission & Storage Protection",
+        "ISO27001": "A.8.24 - Use of Cryptography",
+        "DPDP": "Sec. 8(5) - Data Breach Prevention Safeguards",
+        "MAS_PDPA": "PDPA Sec. 24 - Protection Obligation",
+        "GDPR": "Art. 32(1)(a) - Encryption of Personal Data"
+      },
+      "remediation": "Production buckets are encrypted, but Data Science exported raw KYC images to an unencrypted S3 staging bucket. Enable default SSE-KMS and purge staging bucket.",
+      "dueDate": "2026-12-20"
+    },
+    {
+      "id": "ARK-PRV-01",
+      "title": "Singapore NRIC Authentication Deprecation & Tokenization",
+      "domain": "Privacy & Data Minimization",
+      "status": "Gap",
+      "owner": "Priya Sharma (VP of Product) & Marcus Tan (VP APAC)",
+      "system": "ArkaKYC Legacy Merchant Portals (Singapore)",
+      "description": "Eliminate use of full or partial Singapore NRIC numbers as user authentication credentials and replace with tokenized merchant IDs.",
+      "mappings": {
+        "ISO27001": "A.8.11 - Data Masking",
+        "MAS_PDPA": "PDPA NRIC Guidelines (Effective Jan 1, 2027)"
+      },
+      "remediation": "Urgent: 14 legacy Singapore merchant portals still permit NRIC lookup/verification. Deploy OAuth token replacement before Jan 1, 2027.",
+      "dueDate": "2026-12-30"
+    },
+    {
+      "id": "ARK-PRV-02",
+      "title": "Interoperable Consent Ledger & Automated Erasure API",
+      "domain": "Privacy & Data Subject Rights",
+      "status": "Partial",
+      "owner": "Vikram Desai (General Counsel & Global DPO)",
+      "system": "ArkaKYC & ArkaCheckout Consent Service",
+      "description": "Provide granular purpose-based consent capture, withdrawal, and automated deletion across primary databases and sub-processors.",
+      "mappings": {
+        "SOC2": "P3.2 - Consent & Choice",
+        "DPDP": "Sec. 6 & Sec. 12 - Consent Manager & Right to Erasure",
+        "MAS_PDPA": "PDPA Sec. 13-16 - Consent & Withdrawal",
+        "GDPR": "Art. 7 & Art. 17 - Conditions for Consent & Right to Erasure"
+      },
+      "remediation": "Live for EU users under GDPR; complete India Consent Manager API integration ahead of May 2027 DPDP financial penalty enforcement.",
+      "dueDate": "2027-02-28"
+    },
+    {
+      "id": "ARK-OPS-01",
+      "title": "Immutable Offline Backups & Quarterly 4-Hour RTO Testing",
+      "domain": "Business Continuity & Resilience",
+      "status": "Implemented",
+      "owner": "Meera Nair (VP of Engineering)",
+      "system": "AWS Backup Vault Lock (Multi-Region)",
+      "description": "Maintain WORM (Write-Once-Read-Many) immutable backups isolated from production credentials and test restoration quarterly.",
+      "mappings": {
+        "SOC2": "A1.2 - Environmental & Backup Recovery",
+        "ISO27001": "A.8.13 - Information Backup",
+        "DPDP": "Sec. 8(5) - Availability & Integrity Safeguards",
+        "MAS_PDPA": "MAS TRM 11.2 - System Recovery & Immutable Backups"
+      },
+      "remediation": "Control verified. Q4 disaster recovery drill achieved 2h 40m RTO; evidence packaged for Singapore Tier-1 bank due diligence.",
+      "dueDate": "Completed"
+    },
+    {
+      "id": "ARK-VUL-01",
+      "title": "Critical Vulnerability Patching SLA (<14 Days) & Perimeter Firewall",
+      "domain": "Vulnerability & Network Security",
+      "status": "Implemented",
+      "owner": "Rohan Kulkarni (Head of InfoSec / CISO)",
+      "system": "AWS WAF, Security Hub & GitHub Dependabot",
+      "description": "Remediate CVSS 9.0+ vulnerabilities within 14 days and enforce perimeter firewall rules across all internet-facing APIs.",
+      "mappings": {
+        "SOC2": "CC7.1 - Vulnerability Management",
+        "ISO27001": "A.8.8 - Management of Technical Vulnerabilities",
+        "MAS_PDPA": "MAS Cyber Hygiene Notice 4.3 & 4.4 - Patching & Perimeter Defense",
+        "GDPR": "Art. 32(1)(d) - Regular Security Testing"
+      },
+      "remediation": "Control verified. Automated weekly vulnerability scans show zero open critical CVEs older than 14 days.",
+      "dueDate": "Completed"
+    },
+    {
+      "id": "ARK-INC-01",
+      "title": "Multi-Jurisdiction Breach Escalation & 72-Hour Notification Playbook",
+      "domain": "Incident Response",
+      "status": "Partial",
+      "owner": "Rohan Kulkarni (CISO) & Vikram Desai (DPO)",
+      "system": "PagerDuty, Jira SecOps & Legal Incident Workflow",
+      "description": "Maintain an incident response plan covering regulatory notification timelines for CERT-In (6 hrs), Singapore PDPC/MAS (3 calendar days), and EU DPA (72 hrs).",
+      "mappings": {
+        "SOC2": "CC7.4 - Incident Response Execution",
+        "ISO27001": "A.5.24 - Information Security Incident Management",
+        "DPDP": "Sec. 8(6) - Data Breach Intimation",
+        "MAS_PDPA": "PDPA Sec. 26D - Mandatory Breach Notification (3 Days)",
+        "GDPR": "Art. 33 - Notification to Supervisory Authority (72 Hours)"
+      },
+      "remediation": "EU and India playbooks tested; add contractual 24-hour sub-processor escalation SLA with SingCloud Auth Pte. Ltd. to meet Singapore's 3-day rule.",
+      "dueDate": "2027-01-31"
+    }
+  ]
+}
